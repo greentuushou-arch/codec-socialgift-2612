@@ -89,6 +89,14 @@
   ];
   var WORD_MS = 2600;
 
+  // シーンのスマホ内で流す会話(img は商品画像のパス)
+  var CHATS = [
+    { to: 'みさき', say: '昨日はごちそうさまでした！<br>ほんの気持ちです', img: 'food/sweets2/the-002_s1.jpg', reply: 'えー！うれしい、ありがとう' },
+    { to: 'けんた', say: 'お誕生日おめでとう！<br>コーヒーと一緒にどうぞ', img: 'etc_products5/sbpc2_s1a.jpg', reply: 'スタバのやつ！最高' },
+    { to: '佐藤さん', say: 'ご結婚おめでとうございます！<br>おふたりでどうぞ', img: 'food/sweets6/ad-sweets-5400_s1.jpg', reply: 'ありがとう！ふたりでいただくね' }
+  ];
+  var TIMING = { typing: 900, gift: 900, reply: 1100, hold: 2800 };
+
   var DAY_MS = 86400000;
   var HOUR_MS = 3600000;
   var MINUTE_MS = 60000;
@@ -140,6 +148,52 @@
         ja.classList.remove('out');
       }, 350);
     }, WORD_MS);
+  }
+
+  function el(tag, cls, html) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (html) node.innerHTML = html;
+    return node;
+  }
+
+  function giftBubble(c) {
+    return el('div', 'msg-gift',
+      '<img src="' + IMG_BASE + c.img + '?_ex=360x360" alt="">' +
+      '<p>ギフトが届きました</p><span>ギフトを受け取る</span>');
+  }
+
+  // スマホ: ひとこと→ギフト→返信 を3つのシーンで繰り返す
+  function startChat() {
+    var chat = document.getElementById('chat');
+    var name = document.getElementById('chatName');
+    if (!chat || !name) return;
+    var index = 0;
+
+    if (reduceMotion) {
+      chat.appendChild(el('div', 'msg msg-me', CHATS[0].say));
+      chat.appendChild(giftBubble(CHATS[0]));
+      chat.appendChild(el('div', 'msg msg-you', CHATS[0].reply));
+      return;
+    }
+
+    function play() {
+      var c = CHATS[index];
+      index = (index + 1) % CHATS.length;
+      chat.innerHTML = '';
+      name.textContent = c.to;
+      var typing = el('div', 'typing', '<i></i><i></i><i></i>');
+      chat.appendChild(typing);
+      setTimeout(function () {
+        chat.removeChild(typing);
+        chat.appendChild(el('div', 'msg msg-me', c.say));
+      }, TIMING.typing);
+      setTimeout(function () { chat.appendChild(giftBubble(c)); }, TIMING.typing + TIMING.gift);
+      setTimeout(function () { chat.appendChild(el('div', 'msg msg-you', c.reply)); },
+        TIMING.typing + TIMING.gift + TIMING.reply);
+      setTimeout(play, TIMING.typing + TIMING.gift + TIMING.reply + TIMING.hold);
+    }
+    play();
   }
 
   // 目玉: ポインターの方を見る
@@ -242,6 +296,7 @@
   render('gridSets', SETS);
   render('gridHome', HOME);
   startWords();
+  startChat();
   startEyes();
   startCountdown();
   startReveal();

@@ -1,16 +1,17 @@
 /* コードシー ソーシャルギフト特集
-   スイーツギフト特集(gold/patie/c/sweets/)の雰囲気: テラコッタのテクスチャ×生成り×墨、差し色に黄。
-   680pxカラム＋PCの両脇(テラコッタのテクスチャ)。文字は Noto Sans JP(400/500/700)＋英字・数字 Jost。 */
+   スイーツギフト特集(gold/patie/c/sweets/)の雰囲気をピンク系で: ローズピンクのテクスチャ×淡いピンク×墨、差し色に薄ピンク。
+   (変数名 --terra/--yellow は初版のテラコッタ・黄の名残。中身はピンク)
+   680pxカラム＋PCの両脇(ピンクのテクスチャ。bg_pink.jpg は元の bg_1.jpg の質感だけ残して色を差し替えたもの)。文字は Noto Sans JP(400/500/700)＋英字・数字 Jost。 */
 :root{
   --cw:680px;
-  --cream:#fbf7ee;
-  --paper:#f3ecd9;
-  --ink:#211d16;
-  --sub:#5d5548;
-  --line:#e3d9c4;
-  --terra:#cb4d00;
-  --terra-d:#a83f00;
-  --yellow:#ecc501;
+  --cream:#fff8f8;
+  --paper:#fde9ee;
+  --ink:#2e2126;
+  --sub:#6a5a60;
+  --line:#f0d5dc;
+  --terra:#e0587f;
+  --terra-d:#c23f66;
+  --yellow:#ffc2d1;
   --white:#fff;
   --ease:cubic-bezier(.2,.8,.2,1);
 }
@@ -20,7 +21,7 @@ body{
   font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
   font-size:17px;line-height:1.8;font-weight:400;color:var(--ink);letter-spacing:.03em;
   font-feature-settings:"palt";
-  background:var(--terra) url(images/bg_1.jpg) repeat;
+  background:var(--terra) url(images/bg_pink.jpg) repeat;
 }
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration:none}
@@ -68,7 +69,7 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .event__btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;margin-top:16px;padding:0 36px;border-radius:999px;background:var(--yellow);color:var(--ink);font-size:18px;font-weight:700}
 
 /* FV */
-.fv{padding:40px 20px 0;text-align:center;background:var(--paper) url(images/bg_2.jpg) repeat}
+.fv{padding:40px 20px 0;text-align:center;background:var(--paper) url(images/bg_pink_l.jpg) repeat}
 .fv__art{display:flex;flex-direction:column;align-items:center;line-height:.92;color:var(--ink)}
 .fv__word{font-size:min(17vw,96px);font-weight:500;letter-spacing:.04em;transition:opacity .35s,transform .35s var(--ease)}
 .fv__word.out{opacity:0;transform:translateY(-12px)}
@@ -96,6 +97,27 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .note__price b{margin:0 .1em;font-size:26px;font-weight:500;line-height:1}
 .note__price::after{content:" ›";}
 
+/* スマホのトーク演出 */
+.talk{position:relative;height:500px;margin:26px -20px 0;overflow:hidden;border-bottom:1px solid var(--line)}
+.talk__note{font-size:14px;color:var(--sub)}
+.phone{position:absolute;left:50%;top:28px;width:272px;height:500px;margin-left:-136px;
+  background:var(--white);border:8px solid var(--ink);border-bottom:0;border-radius:34px 34px 0 0;overflow:hidden;text-align:left}
+.phone__head{padding:12px 16px 8px;text-align:center;font-size:15px;font-weight:500;border-bottom:1px solid var(--line)}
+.phone__chat{display:flex;flex-direction:column;gap:9px;height:calc(100% - 46px);padding:12px 10px;background:var(--paper)}
+.msg{max-width:90%;padding:8px 12px;border-radius:14px;font-size:15px;line-height:1.5;animation:msgIn .4s var(--ease) both}
+.msg-me{align-self:flex-end;background:var(--yellow);border-bottom-right-radius:4px}
+.msg-you{align-self:flex-start;background:var(--white);border-bottom-left-radius:4px}
+.msg-gift{align-self:flex-end;width:150px;padding:7px;background:var(--white);border-radius:14px;border-bottom-right-radius:4px;animation:msgIn .4s var(--ease) both}
+.msg-gift img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
+.msg-gift p{margin-top:5px;font-size:14px;font-weight:500;line-height:1.4}
+.msg-gift span{display:block;margin-top:5px;padding:4px 0;border-radius:6px;background:var(--terra);color:var(--white);font-size:14px;font-weight:500;text-align:center}
+.typing{align-self:flex-end;display:flex;gap:4px;padding:11px 13px;background:var(--yellow);border-radius:14px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.5;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}
+.typing i:nth-child(3){animation-delay:.3s}
+@keyframes msgIn{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes dot{0%,60%,100%{transform:none}30%{transform:translateY(-4px)}}
+
 /* 価格帯メニュー(上に固定) */
 .bands{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:repeat(4,1fr);background:var(--ink)}
 .bands a{display:flex;align-items:baseline;justify-content:center;padding:12px 2px;color:var(--white);font-size:14px;font-weight:500;white-space:nowrap;border-right:1px solid #ffffff2a;transition:background .2s}
@@ -122,7 +144,7 @@ h1,h2,h3{font-weight:700;line-height:1.45}
 .card__price b{font-size:30px;font-weight:500}
 
 /* カタログ */
-.catalog{background:var(--paper) url(images/bg_2.jpg) repeat}
+.catalog{background:var(--paper) url(images/bg_pink_l.jpg) repeat}
 .sub{margin-top:36px;padding-bottom:8px;font-size:21px;border-bottom:1px solid var(--ink)}
 .sub__lead{margin-top:10px;font-size:16px}
 .catalog .card__img,.home .card__img{border:1px solid var(--line)}
