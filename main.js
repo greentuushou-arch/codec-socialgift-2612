@@ -196,6 +196,31 @@
     play();
   }
 
+  // スマホの両脇に紙吹雪を降らせる(スマホの後ろの真ん中は空ける)
+  var CONFETTI_COLORS = ['#e0587f', '#ffc2d1', '#f4ebdd', '#c23f66', '#e8c9a0'];
+  var CONFETTI_COUNT = 26;
+  function startConfetti() {
+    var talk = document.getElementById('talk');
+    if (!talk || reduceMotion) return;
+    var box = el('div', 'confetti');
+    box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < CONFETTI_COUNT; i++) {
+      var side = i % 2 === 0 ? Math.random() * 28 : 72 + Math.random() * 28; // 左右の端28%ずつ
+      var w = 6 + Math.random() * 7;
+      var piece = el('i', Math.random() < 0.3 ? 'c' : '');
+      piece.style.left = side + '%';
+      piece.style.width = w + 'px';
+      piece.style.height = (piece.className ? w : w * 0.45) + 'px';
+      piece.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+      piece.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+      piece.style.setProperty('--rot', (360 + Math.random() * 540) + 'deg');
+      piece.style.animationDuration = (5 + Math.random() * 4) + 's';
+      piece.style.animationDelay = (-Math.random() * 9) + 's';
+      box.appendChild(piece);
+    }
+    talk.insertBefore(box, talk.firstChild);
+  }
+
   // 目玉: ポインターの方を見る
   function startEyes() {
     var pupils = document.querySelectorAll('.eye i');
@@ -297,6 +322,7 @@
   render('gridHome', HOME);
   startWords();
   startChat();
+  startConfetti();
   startEyes();
   startCountdown();
   startReveal();
